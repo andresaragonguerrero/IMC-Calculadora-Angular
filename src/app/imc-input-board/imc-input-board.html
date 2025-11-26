@@ -1,0 +1,32 @@
+<section class="section-input-board">
+  <h1>Calculadora de IMC</h1>
+
+  <div class="container-info">
+    <input type="text" class="input" id="input-name" placeholder="Introduzca su nombre..." [(ngModel)]="name" />
+  </div>
+
+  <div class="container-inputs">
+    <!-- altura -->
+    <label class="label" for="input-height">Altura: </label>
+    <input type="text" class="input" id="input-height" placeholder="Introduzca su altura..." [(ngModel)]="height" />
+
+    <!-- peso -->
+    <label class="label" for="input-weight">Peso: </label>
+    <input type="text" class="input" id="input-weight" placeholder="Introduzca su peso..." [(ngModel)]="weight" />
+  </div>
+
+  <div class="container-measurement-system">
+    <!-- métrico -->
+    <input type="radio" id="metric" name="measurement-system" value="metric" [(ngModel)]="system">
+    <label for="metric">Metrico</label>
+
+    <!-- imperial -->
+    <input type="radio" id="imperial" name="measurement-system" value="imperial" [(ngModel)]="system">
+    <label for="imperial">Imperial</label>
+  </div>
+
+  <div class="container-button">
+    <button (click)="showMessage(name, height, weight)">Calcular IMC</button>
+  </div>
+</section>
+<section class="section-response" id="section-response"></section>
