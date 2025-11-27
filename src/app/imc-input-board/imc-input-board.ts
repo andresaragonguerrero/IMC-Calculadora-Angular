@@ -30,6 +30,11 @@ export class ImcInputBoard {
   }
 
   showMessage(name: string, height: number, weight: number) {
+    if (this.system === 'imperial') {
+      height = height * 0.3048;
+      weight = weight * 0.4536;
+    }
     this.imcService.showMessage(name, height, weight);
   }
 }
+
